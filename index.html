@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ant-warfare-reborn</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1410; }
+      #app { position: fixed; inset: 0; }
+      * { user-select: none; }
+      #hud {
+        position: fixed; top: 8px; left: 8px; z-index: 10;
+        font: 12px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace;
+        color: #e8d8b8; pointer-events: none; text-shadow: 0 1px 2px #000;
+        white-space: pre-line;
+      }
+      #controls {
+        position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+        z-index: 10; display: flex; gap: 8px;
+      }
+      .ctrl-btn {
+        font: 600 12px/1.25 ui-monospace, "Cascadia Code", Consolas, monospace;
+        white-space: pre-line; text-align: center;
+        min-width: 84px; padding: 8px 12px; cursor: pointer;
+        color: #f0e4c8; background: #3a2c1c; border: 1px solid #6a5232;
+        border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.4);
+      }
+      .ctrl-btn:hover:not(:disabled) { background: #4a3826; border-color: #8a6a3e; }
+      .ctrl-btn:active:not(:disabled) { transform: translateY(1px); }
+      .ctrl-btn:disabled { opacity: .4; cursor: default; }
+      #convoys {
+        position: fixed; top: 8px; right: 8px; z-index: 10;
+        display: flex; flex-direction: column; gap: 4px; align-items: flex-end;
+        font: 12px/1.2 ui-monospace, "Cascadia Code", Consolas, monospace; color: #e8d8b8;
+      }
+      .convoy-title { font-weight: 700; opacity: .8; text-shadow: 0 1px 2px #000; }
+      .convoy-row {
+        display: flex; align-items: center; gap: 4px;
+        background: #2c2114cc; border: 1px solid #5a4630; border-radius: 6px;
+        padding: 3px 6px;
+      }
+      .convoy-label { min-width: 46px; }
+      .convoy-btn {
+        width: 22px; height: 22px; padding: 0; cursor: pointer; line-height: 1;
+        color: #f0e4c8; background: #3a2c1c; border: 1px solid #6a5232; border-radius: 4px;
+      }
+      .convoy-btn:hover { background: #4a3826; }
+      #banner {
+        position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%);
+        z-index: 20; display: none; pointer-events: none;
+        font: 700 34px/1.2 ui-monospace, "Cascadia Code", Consolas, monospace;
+        padding: 20px 34px; border-radius: 12px; text-align: center;
+        background: #000000cc; box-shadow: 0 8px 30px rgba(0,0,0,.6);
+      }
+      #banner.show { display: block; }
+      #banner.won { color: #ffe08a; border: 2px solid #ffcf5a; }
+      #banner.lost { color: #ff9a9a; border: 2px solid #d85a5a; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hud"></div>
+    <div id="banner"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
